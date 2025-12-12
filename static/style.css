@@ -1,0 +1,104 @@
+/* Background */
+body {
+    margin: 0;
+    font-family: 'Poppins', sans-serif;
+    background: linear-gradient(135deg, #1c2237, #2b3354);
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* Main Chat Card */
+.chat-container {
+    width: 60%;
+    height: 80%;
+    background: rgba(20, 25, 40, 0.8);
+    border-radius: 15px;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    box-shadow: 0 8px 25px rgba(0,0,0,0.4);
+}
+
+/* Header */
+.chat-header {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    padding-bottom: 15px;
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+}
+
+.bot-avatar {
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+}
+
+.bot-name {
+    margin: 0;
+    color: white;
+    font-size: 20px;
+}
+
+.bot-status {
+    color: #8f9bb3;
+    margin: 0;
+    font-size: 12px;
+}
+
+/* Chat Messages */
+.chat-box {
+    flex: 1;
+    overflow-y: auto;
+    padding: 15px 0;
+    color: white;
+}
+
+/* User & Bot bubble messages */
+.user-msg, .bot-msg {
+    max-width: 70%;
+    padding: 10px 15px;
+    border-radius: 10px;
+    margin-bottom: 12px;
+    font-size: 15px;
+}
+
+.user-msg {
+    background: #4a6cf7;
+    align-self: flex-end;
+}
+
+.bot-msg {
+    background: #2d354d;
+    align-self: flex-start;
+}
+
+/* Input area */
+.chat-input-area {
+    display: flex;
+    gap: 10px;
+    padding-top: 10px;
+}
+
+.chat-input-area input {
+    flex: 1;
+    padding: 12px;
+    border-radius: 10px;
+    border: none;
+    outline: none;
+    background: #1f263b;
+    color: white;
+    font-size: 15px;
+}
+
+.send-btn {
+    width: 45px;
+    border: none;
+    border-radius: 50%;
+    background: #4a6cf7;
+    color: white;
+    font-size: 18px;
+    cursor: pointer;
+}

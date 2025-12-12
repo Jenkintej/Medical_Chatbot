@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Medical Chatbot</title>
+
+    <!-- Load CSS -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+    <div class="chat-container">
+
+        <!-- Chat Header -->
+        <div class="chat-header">
+            <img src="https://cdn-icons-png.flaticon.com/512/706/706830.png" class="bot-avatar">
+            <div>
+                <h2 class="bot-name">Medical Chatbot</h2>
+                <p class="bot-status">Ask me anything!</p>
+            </div>
+        </div>
+
+        <!-- Chat Messages -->
+        <div class="chat-box" id="chatBox"></div>
+
+        <!-- Chat Input -->
+        <div class="chat-input-area">
+            <input type="text" id="userMessage" placeholder="Type your message..." autocomplete="off">
+            <button onclick="sendMessage()" class="send-btn">➤</button>
+        </div>
+
+    </div>
+
+    <!-- Simple Chat Script -->
+    <script>
+        async function sendMessage() {
+            let msg = document.getElementById("userMessage").value;
+            if (!msg.trim()) return;
+
+            let chatBox = document.getElementById("chatBox");
+
+            // Show user message
+            chatBox.innerHTML += `<div class='user-msg'>${msg}</div>`;
+            document.getElementById("userMessage").value = "";
+
+            chatBox.scrollTop = chatBox.scrollHeight;
+
+            // Call Flask backend
+            let response = await fetch("/ask", {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({ question: msg })
+            });
+
+            let data = await response.json();
+
+            // Show bot reply
+            chatBox.innerHTML += `<div class='bot-msg'>${data.answer}</div>`;
+            chatBox.scrollTop = chatBox.scrollHeight;
+        }
+    </script>
+
+</body>
+</html>
